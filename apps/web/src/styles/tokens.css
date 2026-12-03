@@ -2,15 +2,15 @@
   --font-ui: 'Inter', sans-serif;
   --font-display: 'Instrument Serif', serif;
   --font-data: var(--font-ui);
-  --color-page: #071014;
-  --color-surface: #101b20;
-  --color-surface-elevated: #18262e;
+  --color-page: #0b1220;
+  --color-surface: #151f30;
+  --color-surface-elevated: #202b3d;
   --color-text: #f3f1ec;
   --color-text-muted: #abb7bd;
   --color-brand: #dec28d;
   --color-brand-hover: #efdab3;
   --color-brand-on-dark: #e7c796;
-  --color-border: #2e3d46;
+  --color-border: #405067;
   --color-success: #9ad3b0;
   --color-warning: #e9c785;
   --color-danger: #f0aaa0;
@@ -273,7 +273,7 @@ summary:focus-visible {
   transition: background var(--motion);
 }
 .icon-button:hover {
-  background: #eeefeb;
+  background: var(--color-surface-elevated);
 }
 .arrow-link {
   display: inline-flex;
@@ -430,6 +430,7 @@ dialog {
   max-height: 85vh;
   overflow: auto;
   color: var(--ink);
+  background: var(--surface);
   box-shadow: 0 24px 90px #0002;
 }
 dialog::backdrop {
@@ -475,7 +476,7 @@ textarea::placeholder {
   color: #969990;
 }
 input[readonly] {
-  background: #f6f7f3;
+  background: var(--color-surface-elevated);
 }
 .checkbox-label {
   flex-direction: row;
