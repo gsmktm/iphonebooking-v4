@@ -10,3 +10,8 @@ test-results/
 dist-server/
 .turbo/
 release/
+
+.DS_Store
+__MACOSX/
+*.pem
+*.key
