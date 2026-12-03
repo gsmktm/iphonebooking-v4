@@ -175,7 +175,7 @@ export function Shell() {
           </div>
         </div>
       )}
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
       {home && <InstallApp />}

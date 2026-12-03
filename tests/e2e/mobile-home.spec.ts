@@ -61,3 +61,11 @@ test('mobile home fits small screens, supports app navigation and explains insta
     .click();
   await expect(page).toHaveURL(/\/repair$/);
 });
+
+test('homepage skip link places keyboard focus in the main content', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('main#main')).toBeFocused();
+});

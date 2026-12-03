@@ -21,3 +21,9 @@ Use https://www.apple.com/iphone/compare/ and https://www.apple.com/newsroom/ fo
 - Do not merge or deploy until reviewed and approved.
 
 Direct Git transport from the review environment was unavailable; changes were made through GitHub's contents API. Build and browser tests have not been executed in this review. Existing architecture and route documentation are not independent proof of runtime behavior.
+
+## V5 follow-up
+
+- The storefront now distinguishes featured in-stock configurations, open reservations and unavailable catalog items. The mobile status label is larger, and the keyboard skip link has a focusable target.
+- Three development fixture specification summaries were checked against Apple Support: [iPhone 16 Pro](https://support.apple.com/en-us/121031), [MacBook Air 13-inch (M4)](https://support.apple.com/en-us/122209) and [iPad Air 11-inch (M3)](https://support.apple.com/en-us/122241). Manufacturer storage options are not a claim about the storefront's stocked variants. No live Nepal prices, stock or warranty terms were changed.
+- Updated the React Router v7 dependency after the dependency audit failed. The CI audit threshold and browser tests remain enabled.

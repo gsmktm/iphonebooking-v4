@@ -22,9 +22,14 @@ export default function HomeHero({
   const secondary = products.find(
     (product) => product.id !== primary?.id && product.category.slug === 'mac',
   );
+  const availableVariants = primary?.variants.filter((option) =>
+    option.stock.some((stock) => stock.available > 0),
+  );
   const variant =
-    primary?.variants.find((option) => option.stock.some((stock) => stock.available > 0)) ??
+    availableVariants?.find((option) => !option.preorder) ??
+    availableVariants?.[0] ??
     primary?.variants[0];
+  const hasStock = variant?.stock.some((stock) => stock.available > 0);
   const heading = title || 'Book the Future.';
   return (
     <section className="campaign-hero" aria-labelledby="campaign-title">
@@ -75,7 +80,7 @@ export default function HomeHero({
             {secondary && (
               <Link className="hero-device hero-device-back" to={`/products/${secondary.slug}`}>
                 <span className="hero-device-label">{secondary.category.name}</span>
-                <ProductVisual image={secondary.image} name={secondary.name} priority />
+                <ProductVisual image={secondary.image} name={secondary.name} />
                 <span className="hero-device-name">
                   {secondary.name}
                   <ArrowUpRight size={17} />
@@ -90,11 +95,7 @@ export default function HomeHero({
                 <span className="hero-device-label">{primary.category.name}</span>
                 <span className="hero-device-availability">
                   <span className="gold-dot" />
-                  {variant.stock.some((stock) => stock.available > 0)
-                    ? variant.preorder
-                      ? 'PRE-BOOK'
-                      : 'IN STOCK'
-                    : 'VIEW DETAILS'}
+                  {hasStock ? (variant.preorder ? 'Pre-booking open' : 'In stock') : 'Out of stock'}
                 </span>
               </div>
               <ProductVisual
@@ -113,7 +114,7 @@ export default function HomeHero({
               </div>
               <span className="hero-device-price">{money(variant.price)}</span>
             </Link>
-            <span className="hero-studio-note">Catalog studio illustration</span>
+            <span className="hero-studio-note">Catalog images may vary by configuration.</span>
           </div>
         )}
       </div>
