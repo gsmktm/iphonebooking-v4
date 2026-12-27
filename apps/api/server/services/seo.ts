@@ -47,6 +47,8 @@ for (const section of [
   'security',
 ])
   redirects[`/${section}`] = `/account/${section}`;
+const homeDescription =
+  'Compare iPhone models and prices in Nepal, pre-order your next device, check trade-in options and book a repair with iPhoneBooking.';
 const pageTitles: Record<string, string> = {
   '/': 'iPhone Prices, Pre-Orders and Trade-Ins in Nepal',
   '/store': 'The Apple device collection',
@@ -103,10 +105,11 @@ export async function sitemap(_req: Request, res: Response) {
     ...pages.map((p) => contentHref(p.slug)),
     ...stores.map((s) => `/stores/${encodeURIComponent(s.slug)}`),
   ]);
+  const publicPaths = [...paths].filter((p) => !privateRoute(p));
   res
     .type('application/xml')
     .send(
-      `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...paths].filter((p) => !privateRoute(p)).map((p) => `<url><loc>${escape(origin() + p)}</loc></url>`).join('')}</urlset>`,
+      `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${publicPaths.map((p) => `<url><loc>${escape(origin() + p)}</loc></url>`).join('')}</urlset>`,
     );
 }
 export function robots(_req: Request, res: Response) {
@@ -136,9 +139,7 @@ export async function storefrontDocument(req: Request, res: Response) {
     'iPhoneBooking';
   let description =
     'Discover, compare, pre-book, trade in, and care for your Apple devices. From the Himalayas to the World.';
-  if (req.path === '/')
-    description =
-      'Compare iPhone models and prices in Nepal, pre-order your next device, check trade-in options and book a repair with iPhoneBooking.';
+  if (req.path === '/') description = homeDescription;
   let known =
     Boolean(pageTitles[req.path]) ||
     privateRoute(req.path) ||
