@@ -60,7 +60,7 @@ function PageMetadata() {
     const label = location.pathname.split('/').filter(Boolean).at(-1)?.replaceAll('-', ' ');
     document.title = label
       ? `${label.replace(/^./, (c) => c.toUpperCase())} — iPhoneBooking`
-      : 'iPhoneBooking — Book the Future.';
+      : 'iPhone Prices, Pre-Orders and Trade-Ins in Nepal — iPhoneBooking';
   }, [location.pathname]);
   return null;
 }
